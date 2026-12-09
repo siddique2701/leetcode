@@ -1,31 +1,52 @@
+
 class Solution {
+
     public int search(int[] nums, int target) {
-        int left = 0, right = nums.length - 1;
 
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
+        int low = 0;
+        int high = nums.length - 1;
 
-            if (nums[mid] == target) return mid;
+        while (low <= high) {
 
-            // Left half sorted?
-            if (nums[left] <= nums[mid]) {
-                // Target இந்த sorted half-ல இருக்கா?
-                if (nums[left] <= target && target < nums[mid]) {
-                    right = mid - 1;  // Go left
-                } else {
-                    left = mid + 1;   // Go right
+            int mid = low + (high - low) / 2;
+
+            // Target found
+            if (nums[mid] == target) {
+
+                return mid;
+            }
+
+            // Left half is sorted
+            if (nums[low] <= nums[mid]) {
+
+                // Target belongs to sorted left half
+                if (target >= nums[low] &&
+                    target < nums[mid]) {
+
+                    high = mid - 1;
+                }
+                else {
+
+                    low = mid + 1;
                 }
             }
-            // Right half sorted
+
+            // Right half is sorted
             else {
-                if (nums[mid] < target && target <= nums[right]) {
-                    left = mid + 1;   // Go right
-                } else {
-                    right = mid - 1;  // Go left
+
+                // Target belongs to sorted right half
+                if (target > nums[mid] &&
+                    target <= nums[high]) {
+
+                    low = mid + 1;
+                }
+                else {
+
+                    high = mid - 1;
                 }
             }
         }
 
-        return -1; // Not found
+        return -1;
     }
 }
