@@ -1,25 +1,28 @@
-/**
- * Definition for singly-linked list.
- * class ListNode {
- *     int val;
- *     ListNode next;
- *     ListNode(int x) {
- *         val = x;
- *         next = null;
- *     }
- * }
- */
+
 public class Solution {
+
     public boolean hasCycle(ListNode head) {
-        ListNode fast = head;
+
+        // Initialize slow and fast pointers
         ListNode slow = head;
-        while(fast != null && fast.next != null) {
-            fast = fast.next.next;
+        ListNode fast = head;
+
+        // Move while fast can safely move two steps
+        while (fast != null && fast.next != null) {
+
+            // Slow moves one step
             slow = slow.next;
-            if(fast == slow) {
+
+            // Fast moves two steps
+            fast = fast.next.next;
+
+            // Both pointers refer to the same node
+            if (slow == fast) {
                 return true;
             }
         }
+
+        // No cycle found
         return false;
     }
 }
