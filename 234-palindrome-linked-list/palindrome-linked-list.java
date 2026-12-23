@@ -1,7 +1,14 @@
+
 class Solution {
+
     public boolean isPalindrome(ListNode head) {
 
-        // Step 1: Find middle
+        // Edge case
+        if (head == null || head.next == null) {
+            return true;
+        }
+
+        // Step 1: Find the middle node
         ListNode slow = head;
         ListNode fast = head;
 
@@ -10,30 +17,41 @@ class Solution {
             fast = fast.next.next;
         }
 
-        // Step 2: Reverse second half
-        ListNode prev = null;
-
-        while (slow != null) {
-            ListNode next = slow.next;
-            slow.next = prev;
-            prev = slow;
-            slow = next;
-        }
+        // Step 2: Reverse the second half
+        ListNode secondHalf = reverseList(slow);
 
         // Step 3: Compare both halves
-        ListNode left = head;
-        ListNode right = prev;
+        ListNode firstHalf = head;
 
-        while (right != null) {
+        while (secondHalf != null) {
 
-            if (left.val != right.val) {
+            if (firstHalf.val != secondHalf.val) {
                 return false;
             }
 
-            left = left.next;
-            right = right.next;
+            firstHalf = firstHalf.next;
+            secondHalf = secondHalf.next;
         }
 
         return true;
+    }
+
+    // Reverse linked list
+    private ListNode reverseList(ListNode head) {
+
+        ListNode prev = null;
+        ListNode current = head;
+
+        while (current != null) {
+
+            ListNode nextNode = current.next;
+
+            current.next = prev;
+
+            prev = current;
+            current = nextNode;
+        }
+
+        return prev;
     }
 }
